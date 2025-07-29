@@ -1,0 +1,47 @@
+sources:
+  betty_db:
+    kind: mysql
+    host: ${MYSQL_HOST}
+    port: ${MYSQL_PORT:3306}
+    database: betty
+    user: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+
+tools:
+  get_product_price:
+    kind: mysql-sql
+    source: betty_db
+    description: Query the database for the price and product details of items available at Betty's Bird Boutique by product name.
+    parameters:
+      - name: product_name
+        type: string
+        description: The name or part of the name of the product to search for (e.g. 'Bird Seed Mix', 'Sunflower Seeds', 'Bird Feeder', 'Cuttlebone').
+    statement:
+      SELECT
+        product_name,
+        price
+      FROM
+        products
+      WHERE
+        LOWER(product_name) LIKE CONCAT('%', LOWER(?), '%')
+      ORDER BY
+        product_name;
+
+  get-product-price:
+    kind: mysql-sql
+    source: betty_db
+    description: Query the database for the price and product details of items available at Betty's Bird Boutique by product name.
+    parameters:
+      - name: product_name
+        type: string
+        description: The name or part of the name of the product to search for (e.g. 'Bird Seed Mix', 'Sunflower Seeds', 'Bird Feeder', 'Cuttlebone').
+    statement:
+      SELECT
+        product_name,
+        price
+      FROM
+        products
+      WHERE
+        LOWER(product_name) LIKE CONCAT('%', LOWER(?), '%')
+      ORDER BY
+        product_name;
