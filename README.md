@@ -1,10 +1,14 @@
-# Multi-Tool Retail Customer Concierge Agent (Google ADK + Vertex AI Search + MCP Toolbox)
+<div align="center">
+  <img src="assets/hero-banner.svg" alt="Google ADK Retail Concierge Agent" width="100%" />
+  <br/><br/>
+  ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+  ![Google ADK](https://img.shields.io/badge/Agent-Google%20ADK%20%2B%20Gemini%202.5%20Flash-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+  ![MCP Toolbox](https://img.shields.io/badge/SQL-MCP%20Database%20Toolbox%20MySQL-0D9488?style=flat-square)
+  ![RAG](https://img.shields.io/badge/RAG-Vertex%20AI%20Discovery%20Engine-2563EB?style=flat-square)
+  ![License](https://img.shields.io/badge/License-MIT-slate?style=flat-square)
+</div>
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
-![Google ADK](https://img.shields.io/badge/Agent-Google%20ADK%20%2B%20Gemini%202.5%20Flash-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![MCP Toolbox](https://img.shields.io/badge/SQL-MCP%20Database%20Toolbox%20MySQL-0D9488?style=flat-square)
-![RAG](https://img.shields.io/badge/RAG-Vertex%20AI%20Discovery%20Engine-2563EB?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-slate?style=flat-square)
+---
 
 Domain-guarded retail customer concierge agent built with **Google Agent Development Kit (ADK)** and **Gemini 2.5 Flash**—unifying **MCP Database Toolbox** parameterized MySQL inventory/pricing queries, **Vertex AI Search (Discovery Engine)** chunked RAG (`AUTO` query expansion + spell correction + local `pypdf` fallback), and **Google Search** grounded sub-agent delegation (`AgentTool`).
 
