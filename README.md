@@ -1,29 +1,42 @@
 # Multi-Tool Retail Customer Concierge Agent (Google ADK + Vertex AI Search + MCP Toolbox)
 
-Domain-guarded retail customer concierge agent built with **Google Agent Development Kit (ADK)** and **Gemini 2.5 Flash**—unifying **MCP Database Toolbox** parameterized MySQL inventory/pricing queries, **Vertex AI Search (Discovery Engine)** chunked RAG with query expansion & local PDF fallback, and **Google Search** grounded sub-agent delegation (`AgentTool`).
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Google ADK](https://img.shields.io/badge/Agent-Google%20ADK%20%2B%20Gemini%202.5%20Flash-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+![MCP Toolbox](https://img.shields.io/badge/SQL-MCP%20Database%20Toolbox%20MySQL-0D9488?style=flat-square)
+![RAG](https://img.shields.io/badge/RAG-Vertex%20AI%20Discovery%20Engine-2563EB?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-slate?style=flat-square)
 
-![Multi-Tool Session Overview](screenshots/01-session-overview.png)
+Domain-guarded retail customer concierge agent built with **Google Agent Development Kit (ADK)** and **Gemini 2.5 Flash**—unifying **MCP Database Toolbox** parameterized MySQL inventory/pricing queries, **Vertex AI Search (Discovery Engine)** chunked RAG (`AUTO` query expansion + spell correction + local `pypdf` fallback), and **Google Search** grounded sub-agent delegation (`AgentTool`).
+
+![Concierge Tool Routing Telemetry](docs/images/concierge_tool_routing_telemetry.png)
 
 ---
 
-## Multi-Tool Architecture & Guardrails
+## 1. Multi-Tool Routing & Guardrail Architecture
 
 ```mermaid
 flowchart TD
-    U["Customer Multi-Turn Session<br/>(InMemorySessionService)"] --> R["Root Concierge Agent<br/>(Gemini 2.5 Flash + Domain Guardrails)"]
-    R -- "Store Hours, Staff, Policies" --> V["search_documents<br/>(Vertex AI Discovery Engine CHUNKS + PDF Fallback)"]
-    R -- "Product Inventory & Pricing" --> M["get_product_price<br/>(MCP Toolbox Parameterized MySQL)"]
-    R -- "General Avian Care & Diet" --> S["bird_search_agent<br/>(AgentTool + Google Search Grounding)"]
+    U["Customer Multi-Turn Session<br/>(InMemorySessionService)"] --> R["Root Concierge Agent<br/>(Gemini 2.5 Flash + Guardrail Prompt)"]
+    R -- "Hours, Returns, Founder Bio" --> V["search_documents<br/>(Vertex AI Discovery Engine CHUNKS + PDF Fallback)"]
+    R -- "SKU Stock & Exact Pricing" --> M["get_product_price<br/>(MCP Toolbox Parameterized MySQL 8.0)"]
+    R -- "Avian Species Care & Diet" --> S["bird_search_agent<br/>(AgentTool + Google Search Grounding)"]
 ```
-
-- **SQL Injection Prevention (`boutique_agent/tools.yaml`)**: Parameterized MCP Toolbox MySQL toolset (`LIKE CONCAT('%', ?, '%')`) isolating database credentials from LLM context.
-- **Resilient Hybrid RAG (`boutique_agent/datastore.py`)**: Queries Vertex AI Discovery Engine (`CHUNKS` mode, `AUTO` query expansion + spell correction) with automatic fallback to local `pypdf` indexing over `boutique_agent/docs/*.pdf`.
-- **Strict Domain & Pronoun Disambiguation (`boutique_agent/agent-prompt.txt`)**: Enforces polite refusal on off-domain topics, clarifies ambiguous cart references (*"Can I buy that from you?"*) prior to quoting prices, and preserves multi-turn entity memory (*"Who is Betty?"* → *"What kind of bird did she own?"* → *"What do they eat?"*).
-- **Automated Contract Verification (`tests/test_agent_verification.py`)**: Validates MCP YAML parameterization, Discovery Engine chunk config, `AgentTool` sub-agent wiring, session state continuity, and 6-turn tool routing (`100%` pass).
 
 ---
 
-## Quick Start
+## 2. Live ADK Dev UI Multi-Tool Execution Gallery (`screenshots/`)
+
+| Full Multi-Tool Session & Trace View | Store Hours & Return Policy (`search_documents` RAG) |
+| :---: | :---: |
+| ![Session Overview](screenshots/01-session-overview.png) | ![Thursday Hours](screenshots/02-thursday-hours.png) |
+
+| Ambiguity Clarification & MySQL Pricing (`get_product_price`) | Grounded Avian Care Sub-Agent (`bird_search_agent`) |
+| :---: | :---: |
+| ![Product Price](screenshots/06-product-price.png) | ![Bird Diet](screenshots/05-bird-diet.png) |
+
+---
+
+## 3. Quick Start & Automated Contract Verification
 
 ```bash
 python3 -m venv .venv
@@ -31,11 +44,11 @@ source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 
-# Start MCP Database Toolbox (MySQL 8.0) and ADK Web UI
+# Launch MCP Database Toolbox + ADK Web UI
 ./toolbox --tools-file boutique_agent/tools.yaml &
 adk web
 
-# Run automated architecture & tool-routing contract verification
+# Run automated architecture & 6-turn tool-routing contract checks
 python tests/test_agent_verification.py
 ```
 
