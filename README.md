@@ -12,6 +12,8 @@
 
 ---
 
+![Google ADK Multi-Tool Retail Concierge — MCP & Vertex RAG](docs/images/architecture_blueprint.png)
+
 Domain-guarded retail customer concierge agent built with **Google Agent Development Kit (ADK)** and **Gemini 2.5 Flash**—unifying **MCP Database Toolbox** parameterized MySQL inventory/pricing queries, **Vertex AI Search (Discovery Engine)** chunked RAG (`AUTO` query expansion + spell correction + local `pypdf` fallback), and **Google Search** grounded sub-agent delegation (`AgentTool`).
 
 ![Concierge Tool Routing Telemetry](docs/images/concierge_tool_routing_telemetry.png)
